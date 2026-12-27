@@ -1,19 +1,16 @@
 import type { JournalState } from './types';
-import { createPersonalStarterState, createPortfolioDemoState } from './defaultData';
+import { createPortfolioDemoState } from './defaultData';
 
-const PERSONAL_KEY = 'sony_2027_journal_personal_v3';
-const DEMO_KEY = 'sony_2027_journal_demo_v3';
+const PORTFOLIO_STORAGE_KEY = 'sony_2027_portfolio_showcase_v4';
 
 export function isInitialDemoUrl(): boolean {
-  if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  return params.get('demo') === '1' || params.get('demo') === 'true' || window.location.pathname === '/demo';
+  // Always open directly into the interactive Portfolio Showcase at /
+  return true;
 }
 
-export function loadJournalState(isDemo: boolean): JournalState {
-  const key = isDemo ? DEMO_KEY : PERSONAL_KEY;
+export function loadJournalState(_isDemo?: boolean): JournalState {
   try {
-    const raw = window.localStorage.getItem(key);
+    const raw = window.localStorage.getItem(PORTFOLIO_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as JournalState;
       if (parsed && parsed.profile && Array.isArray(parsed.habits)) {
@@ -21,15 +18,14 @@ export function loadJournalState(isDemo: boolean): JournalState {
       }
     }
   } catch {
-    // Fallback cleanly if storage is unavailable or corrupted
+    // Fallback cleanly if storage is unavailable
   }
-  return isDemo ? createPortfolioDemoState() : createPersonalStarterState();
+  return createPortfolioDemoState();
 }
 
-export function saveJournalState(state: JournalState, isDemo: boolean): void {
-  const key = isDemo ? DEMO_KEY : PERSONAL_KEY;
+export function saveJournalState(state: JournalState, _isDemo?: boolean): void {
   try {
-    window.localStorage.setItem(key, JSON.stringify(state));
+    window.localStorage.setItem(PORTFOLIO_STORAGE_KEY, JSON.stringify(state));
   } catch (err) {
     console.warn('Storage quota warning:', err);
   }
@@ -41,9 +37,9 @@ export function resetDemoState(): JournalState {
   return fresh;
 }
 
-export function estimateStorageKb(isDemo: boolean): number {
+export function estimateStorageKb(_isDemo?: boolean): number {
   try {
-    const raw = window.localStorage.getItem(isDemo ? DEMO_KEY : PERSONAL_KEY) || '';
+    const raw = window.localStorage.getItem(PORTFOLIO_STORAGE_KEY) || '';
     return Math.round((new Blob([raw]).size / 1024) * 10) / 10;
   } catch {
     return 0;

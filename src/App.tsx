@@ -241,30 +241,30 @@ export function App() {
 
   return (
     <div className="app-shell">
-      {/* Portfolio Demo Mode Banner (when visiting /?demo=1) */}
-      {isDemo && (
-        <div className="app-demo-banner">
-          <div>
-            <strong>Portfolio Demo Mode</strong> · Exploring interactive sample Data Analyst 2027 data (changes stay in your browser).
-          </div>
-          <div className="app-demo-actions">
-            <button
-              type="button"
-              className="btn btn-glass btn-sm"
-              onClick={() => setState(resetDemoState())}
-            >
-              <RotateCcw size={13} /> Reset Demo
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => switchDemoMode(false)}
-            >
-              Switch to Private Journal
-            </button>
-          </div>
+      {/* Recruiter-Friendly Portfolio Showcase Header */}
+      <div className="app-demo-banner">
+        <div>
+          <strong>Interactive Portfolio Showcase · Built by Sony Bachani</strong> — Tick any habit to watch the mountain climb, create a goal widget, or explore Weekly/Monthly &amp; 2027 Wrapped analytics.
         </div>
-      )}
+        <div className="app-demo-actions">
+          <button
+            type="button"
+            className="btn btn-glass btn-sm"
+            onClick={() => setState(resetDemoState())}
+          >
+            <RotateCcw size={13} /> Reset Demo
+          </button>
+          <a
+            href="https://github.com/sonybachani/sony-2027-bloom-journal"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-primary btn-sm"
+            style={{ textDecoration: 'none' }}
+          >
+            View GitHub Code
+          </a>
+        </div>
+      </div>
 
       {/* Mobile Top Bar */}
       <header className="mobile-topbar">
@@ -275,7 +275,7 @@ export function App() {
               {state.profile.year} · {state.profile.wordForYear}
             </div>
             <div style={{ fontSize: '0.72rem', color: 'var(--ink-secondary)' }}>
-              {isDemo ? 'Portfolio Demo' : `${state.profile.name}'s Journal`}
+              Sony · Portfolio Showcase
             </div>
           </div>
         </div>
@@ -321,10 +321,10 @@ export function App() {
             <button
               type="button"
               className="btn btn-glass btn-sm"
-              onClick={() => switchDemoMode(!isDemo)}
+              onClick={() => setState(resetDemoState())}
               style={{ width: '100%' }}
             >
-              <Sparkles size={13} /> {isDemo ? 'Exit Demo Mode' : 'Portfolio Demo'}
+              <RotateCcw size={13} /> Reset Demo Data
             </button>
           </div>
         </aside>

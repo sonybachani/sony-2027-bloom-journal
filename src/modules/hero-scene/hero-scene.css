@@ -284,11 +284,23 @@
   box-shadow: 0 4px 10px rgba(45, 29, 68, 0.25);
 }
 
-/* Climber Position on Mountain */
+/* Desktop full-bleed mountain + climber track */
+.hero-desktop-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-mobile-canvas {
+  display: none;
+}
+
+/* Climber feet anchored directly ON the dotted mountain trail! */
 .hero-climber-anchor {
   position: absolute;
   z-index: 3;
-  transform: translate(-50%, -68%);
+  transform: translate(-50%, -92%);
   transition: left 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
   pointer-events: none;
 }
@@ -299,10 +311,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 90px;
+  margin-top: 108px;
   font-size: 0.8rem;
   font-weight: 600;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .hero-hurray-tag {
@@ -316,8 +328,12 @@
 
 @media (max-width: 720px) {
   .hero-mountain {
-    min-height: 410px;
+    min-height: auto;
     padding: 18px 16px 14px;
+  }
+
+  .hero-desktop-canvas {
+    display: none;
   }
 
   .hero-right-controls {
@@ -329,13 +345,27 @@
     justify-content: flex-start;
   }
 
-  .hero-climber-anchor {
-    left: 68% !important;
-    top: 76% !important;
-    transform: translate(-50%, -50%) scale(0.92);
+  .hero-mobile-canvas {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: calc(100% + 32px);
+    margin: 42px -16px -22px -16px;
+    aspect-ratio: 440 / 318;
+    pointer-events: none;
+  }
+
+  .hero-mobile-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-climber-anchor--mobile {
+    transform: translate(-50%, -90%);
   }
 
   .hero-bottom-caption {
-    margin-top: 138px;
+    margin-top: 8px;
   }
 }

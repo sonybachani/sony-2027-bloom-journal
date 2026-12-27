@@ -33,7 +33,6 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   isDemo,
   onUpdateProfile,
   onRestoreState,
-  onToggleDemoMode,
 }) => {
   const fileRef = useRef<HTMLInputElement>(null);
   const [statusMsg, setStatusMsg] = useState('');
@@ -51,13 +50,6 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'Failed to import backup.');
     }
-  };
-
-  const copyDemoUrl = () => {
-    const url = `${window.location.origin}/?demo=1`;
-    navigator.clipboard?.writeText(url).catch(() => {});
-    setCopiedDemo(true);
-    setTimeout(() => setCopiedDemo(false), 2000);
   };
 
   return (
@@ -196,27 +188,37 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           />
         </section>
 
-        {/* Portfolio Employer Demo Mode */}
+        {/* Portfolio Showcase Sharing */}
         <section className="glass-panel">
           <h3 className="serif-heading" style={{ fontSize: '1.25rem', marginBottom: 8 }}>
             <Sparkles size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-            Recruiter Portfolio Demo Mode
+            Portfolio Showcase &amp; Source Code
           </h3>
           <p className="page-subtitle" style={{ marginBottom: 12 }}>
-            Share <code>/?demo=1</code> on your resume &amp; LinkedIn so hiring managers can explore realistic Data Analyst sample data without ever seeing your private journal.
+            This live app opens directly in interactive Portfolio Showcase mode—all visitor interactions stay strictly in their browser.
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => onToggleDemoMode(!isDemo)}
+              onClick={() => {
+                navigator.clipboard?.writeText(window.location.origin).catch(() => {});
+                setCopiedDemo(true);
+                setTimeout(() => setCopiedDemo(false), 2000);
+              }}
             >
-              {isDemo ? 'Switch to My Private Journal' : 'Preview Portfolio Demo Mode'}
-            </button>
-            <button type="button" className="btn btn-glass btn-sm" onClick={copyDemoUrl}>
               {copiedDemo ? <Check size={14} /> : <Share2 size={14} />}
-              {copiedDemo ? 'Copied /?demo=1!' : 'Copy Demo Link'}
+              {copiedDemo ? 'Copied Live URL!' : 'Copy Portfolio URL'}
             </button>
+            <a
+              href="https://github.com/sonybachani/sony-2027-bloom-journal"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-glass btn-sm"
+              style={{ textDecoration: 'none' }}
+            >
+              View GitHub Repo
+            </a>
           </div>
         </section>
       </div>

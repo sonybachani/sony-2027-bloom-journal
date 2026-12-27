@@ -171,7 +171,7 @@ export function createPortfolioDemoState(): JournalState {
       { id: 'dh1', title: 'Morning walk', icon: '🌿', color: 'peach', targetLabel: '30 min', completedDates: streak14 },
       { id: 'dh2', title: '2 litres of water', icon: '💧', color: 'butter', targetLabel: '8 glasses', completedDates: lastNDays([4, 3, 2, 1]) },
       { id: 'dh3', title: 'SQL / Analytics practice', icon: '📊', color: 'sky', targetLabel: '45 min', completedDates: streak14 },
-      { id: 'dh4', title: 'Read 10 pages', icon: '📖', color: 'mint', targetLabel: 'Daily reading', completedDates: streak7 },
+      { id: 'dh4', title: 'Read 10 pages', icon: '📖', color: 'mint', targetLabel: 'Daily reading', completedDates: lastNDays([6, 5, 4, 3, 2, 1]) },
       { id: 'dh5', title: 'Journal 5 min', icon: '✍️', color: 'lavender', targetLabel: 'Evening reflection', completedDates: streak7 },
       { id: 'dh6', title: 'Content scratchpad', icon: '📸', color: 'blush', targetLabel: '1 idea/day', completedDates: lastNDays([5, 3, 2, 1]) },
     ],
