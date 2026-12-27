@@ -1,0 +1,69 @@
+.vision-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vision-add-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto auto;
+  gap: 8px;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.vision-card {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 185px;
+  transition: transform 0.2s ease;
+}
+
+.vision-card:hover {
+  transform: translateY(-3px);
+}
+
+.vision-photo {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.vision-card-body {
+  padding: 18px 18px 10px;
+}
+
+.vision-card-title {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.vision-card-sub {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.vision-card-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 14px 14px;
+}
+
+@media (max-width: 780px) {
+  .vision-add-row {
+    grid-template-columns: 1fr;
+  }
+}

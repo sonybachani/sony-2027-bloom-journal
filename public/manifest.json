@@ -1,0 +1,18 @@
+{
+  "name": "Sony 2027 · Bloom Journal",
+  "short_name": "Sony 2027",
+  "description": "Personal 2027 goals, Data Analytics study Flow Timer, Instagram content calendar, health, finances, vision board & Year Wrapped.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6dde3",
+  "theme_color": "#e9c8d8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/sony-head.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

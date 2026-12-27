@@ -1,0 +1,145 @@
+.finances-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.jars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.jar-card {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  padding: 18px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jar-visual-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.jar-bottle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jar-lid {
+  width: 48px;
+  height: 11px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(111, 95, 130, 0.25);
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+.jar-glass-body {
+  position: relative;
+  width: 72px;
+  height: 94px;
+  border-radius: 16px 16px 22px 22px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jar-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.72;
+  transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.jar-pct-label {
+  position: relative;
+  z-index: 2;
+  font-size: 0.95rem;
+  color: #2f2340;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.jar-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jar-quick-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.fin-lower-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.fin-tx-form {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 0.9fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fin-entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fin-entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.68);
+  font-size: 0.88rem;
+}
+
+.fin-amt {
+  font-weight: 700;
+}
+
+.fin-amt--income,
+.fin-amt--saving {
+  color: #22784f;
+}
+
+.fin-amt--expense {
+  color: #b8425e;
+}
+
+@media (max-width: 820px) {
+  .fin-lower-grid,
+  .fin-tx-form {
+    grid-template-columns: 1fr;
+  }
+}

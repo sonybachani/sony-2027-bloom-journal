@@ -1,0 +1,139 @@
+.sony-char {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.sony-unified-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(45, 29, 68, 0.2));
+}
+
+/* Head group pivots cleanly at the neck base (zero separation gap!) */
+.sony-head-group--climber {
+  transform-origin: 90px 98px;
+}
+
+.sony-head-group--study {
+  transform-origin: 105px 96px;
+}
+
+/* Arm shoulder pivot points inside unified SVG */
+.sony-arm--climber-left {
+  transform-origin: 71px 117px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sony-arm--climber-right {
+  transform-origin: 109px 117px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sony-arm--study-left {
+  transform-origin: 84px 114px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sony-arm--study-right {
+  transform-origin: 126px 114px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* IDLE: gentle lively bobblehead sway */
+.sony-char--idle .sony-head-group {
+  animation: sonyBobble 3.2s ease-in-out infinite;
+}
+
+.sony-char--idle.sony-char--climber {
+  animation: sonyFloat 3.6s ease-in-out infinite;
+}
+
+/* STUDYING: calm focused bobble */
+.sony-char--studying .sony-head-group {
+  animation: sonyFocusBobble 4.2s ease-in-out infinite;
+}
+
+/* CELEBRATING ("Hurray!" arms flared WIDE & UP outside hair so both hands are 100% visible!) */
+.sony-char--celebrating {
+  animation: sonyHurrayHop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.sony-char--celebrating .sony-head-group {
+  animation: sonyHurrayHead 0.62s ease-in-out infinite;
+}
+
+.sony-char--celebrating .sony-arm--climber-left {
+  transform: rotate(134deg);
+}
+
+.sony-char--celebrating .sony-arm--climber-right {
+  transform: rotate(-134deg);
+}
+
+.sony-char--celebrating .sony-arm--study-left {
+  transform: rotate(126deg);
+}
+
+.sony-char--celebrating .sony-arm--study-right {
+  transform: rotate(-126deg);
+}
+
+/* Sparkles popping right near raised hands */
+.sony-sparkles {
+  position: absolute;
+  inset: -6px -16px auto -16px;
+  height: 60%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sony-sparkle {
+  position: absolute;
+  font-size: 13px;
+  color: #fff6c8;
+  text-shadow: 0 0 8px rgba(255, 222, 130, 0.9), 0 1px 4px rgba(130, 82, 160, 0.4);
+  animation: sonySparklePop 0.9s ease-out infinite;
+}
+
+.sony-sparkle.s1 { left: 2%; top: 34%; animation-delay: 0s; }
+.sony-sparkle.s2 { right: 2%; top: 30%; animation-delay: 0.16s; font-size: 15px; }
+.sony-sparkle.s3 { left: 12%; top: 10%; animation-delay: 0.3s; font-size: 11px; color: #ffd4e5; }
+.sony-sparkle.s4 { right: 12%; top: 8%; animation-delay: 0.22s; font-size: 12px; color: #ffe7a8; }
+
+@keyframes sonyBobble {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.8deg); }
+}
+
+@keyframes sonyFocusBobble {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+@keyframes sonyFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes sonyHurrayHop {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  45% { transform: translateY(-10px) scale(1.04); }
+}
+
+@keyframes sonyHurrayHead {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes sonySparklePop {
+  0% { opacity: 0; transform: scale(0.4) translateY(6px); }
+  40% { opacity: 1; transform: scale(1.15) translateY(-4px); }
+  100% { opacity: 0; transform: scale(0.6) translateY(-14px); }
+}
